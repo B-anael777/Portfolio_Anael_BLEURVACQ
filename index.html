@@ -159,6 +159,82 @@
         margin: 5px 0;
     }
 
+    .procedure-card {
+        padding: 22px;
+        margin-top: 20px;
+        border: 1px solid rgba(115, 56, 205, 0.2);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 8px 24px rgba(48, 24, 86, 0.08);
+    }
+
+    .procedure-card h3 {
+        margin: 8px 0;
+        font-size: 1.35rem;
+    }
+
+    .procedure-card > .btn {
+        display: block;
+        text-align: center;
+    }
+
+    .procedure-category {
+        color: #7338cd;
+        font-size: 0.9rem;
+        font-weight: bold;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .procedure-description {
+        color: #596273;
+        font-size: 1.05rem;
+    }
+
+    .procedure-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0;
+    }
+
+    .procedure-tags span {
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: #f0e9fb;
+        color: #6533b2;
+        font-weight: bold;
+    }
+
+    .competence-card {
+        padding: 20px;
+        margin-top: 18px;
+        border: 1px solid rgba(115, 56, 205, 0.18);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 8px 24px rgba(48, 24, 86, 0.06);
+    }
+
+    .competence-card h3 {
+        margin: 0 0 16px;
+        font-size: 1.3rem;
+    }
+
+    .competence-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .competence-tags span {
+        padding: 9px 16px;
+        border-radius: 10px;
+        background: #f3effb;
+        color: #6533b2;
+        font-size: 1.05rem;
+        font-weight: bold;
+    }
+
     .placeholder {
         color: #555;
         font-style: italic;
@@ -333,14 +409,56 @@
 
     <section id="competences-techniques">
         <h2>Compétences techniques</h2>
-        <p class="placeholder">
-            HTML, CSS, SQL (bases de données), C++, C#, Python<br>
-            SolidWorks - SketchUp<br>
-            Suite Office<br>
-            Hardware (montage PC, dépannage)<br>
-            Réseaux (configuration routeurs, cablâge, Wi-Fi)<br>
-            Software en général<br>
-        </p>
+        <div class="competence-card">
+            <h3>Développement web</h3>
+            <div class="competence-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+            </div>
+        </div>
+
+        <div class="competence-card">
+            <h3>Programmation</h3>
+            <div class="competence-tags">
+                <span>C++</span>
+                <span>C#</span>
+                <span>Python</span>
+            </div>
+        </div>
+
+        <div class="competence-card">
+            <h3>Bases de données</h3>
+            <div class="competence-tags">
+                <span>SQL</span>
+            </div>
+        </div>
+
+        <div class="competence-card">
+            <h3>Conception 3D</h3>
+            <div class="competence-tags">
+                <span>SolidWorks</span>
+                <span>SketchUp</span>
+            </div>
+        </div>
+
+        <div class="competence-card">
+            <h3>Outils numériques</h3>
+            <div class="competence-tags">
+                <span>Suite Office</span>
+                <span>Utilisation de logiciels</span>
+            </div>
+        </div>
+
+        <div class="competence-card">
+            <h3>Matériel &amp; réseaux</h3>
+            <div class="competence-tags">
+                <span>Montage PC</span>
+                <span>Dépannage</span>
+                <span>Configuration de routeurs</span>
+                <span>Câblage</span>
+                <span>Wi-Fi</span>
+            </div>
+        </div>
     </section>
 
     <section id="cv">
@@ -420,10 +538,41 @@
 
     <section id="procedures">
         <h2>Procédures informatiques</h2>
-        <div class="procedure-buttons">
-            <a href="Procédure 1.docx" class="btn violet-gradient" download>Procédure 1</a>
-            <a href="Procédure 2.docx" class="btn violet-gradient" download>Procédure 2</a>
-            <a href="Procédure 3.docx" class="btn violet-gradient" download>Procédure 3</a>
+
+        <div class="procedure-card">
+            <span class="procedure-category">Virtualisation &amp; réseau</span>
+            <h3>Redirection de ports sous VirtualBox</h3>
+            <p class="procedure-description">Créez un réseau NAT dans VirtualBox, puis associez-y une machine virtuelle pour mettre en place sa configuration réseau.</p>
+            <div class="procedure-tags">
+                <span>VirtualBox</span>
+                <span>NAT</span>
+                <span>Réseau</span>
+            </div>
+            <a href="Procédure 1.docx" class="btn violet-gradient" download>Télécharger la procédure</a>
+        </div>
+
+        <div class="procedure-card">
+            <span class="procedure-category">Virtualisation &amp; système</span>
+            <h3>Création d’un dossier partagé</h3>
+            <p class="procedure-description">Mettez en place un dossier partagé entre l’ordinateur hôte et une machine virtuelle pour échanger des fichiers entre les deux systèmes.</p>
+            <div class="procedure-tags">
+                <span>VirtualBox</span>
+                <span>Linux</span>
+                <span>Partage de fichiers</span>
+            </div>
+            <a href="Procédure 2.docx" class="btn violet-gradient" download>Télécharger la procédure</a>
+        </div>
+
+        <div class="procedure-card">
+            <span class="procedure-category">Administration réseau</span>
+            <h3>Configuration d’une adresse IP statique</h3>
+            <p class="procedure-description">Configurez manuellement l’adresse IPv4 de votre ordinateur Windows pour réaliser des tests de connexion réseau.</p>
+            <div class="procedure-tags">
+                <span>Windows</span>
+                <span>IPv4</span>
+                <span>Ethernet</span>
+            </div>
+            <a href="Procédure 3.docx" class="btn violet-gradient" download>Télécharger la procédure</a>
         </div>
     </section>
 
