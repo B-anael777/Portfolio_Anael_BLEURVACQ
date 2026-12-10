@@ -458,6 +458,72 @@
         height: auto;
     }
 
+    #veille .veille-accordion,
+    #veille .veille-theme {
+        border: 1px solid rgba(115, 56, 205, 0.2);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.82);
+    }
+
+    #veille .veille-accordion {
+        overflow: hidden;
+    }
+
+    #veille .veille-accordion > summary {
+        padding: 16px 20px;
+        background: linear-gradient(to right, #c852ff, #0057ff);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #veille .veille-accordion > summary:focus-visible,
+    #veille .veille-theme > summary:focus-visible,
+    #veille a:focus-visible {
+        outline: 3px solid #0057ff;
+        outline-offset: 3px;
+    }
+
+    #veille .veille-content {
+        padding: 4px 16px 16px;
+    }
+
+    #veille .veille-theme {
+        margin-top: 14px;
+        overflow: hidden;
+    }
+
+    #veille .veille-theme > summary {
+        padding: 12px 16px;
+        color: #6533b2;
+        font-size: 1.05rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #veille .veille-theme-content {
+        padding: 0 16px 16px;
+    }
+
+    #veille .veille-theme-content ol {
+        padding-left: 24px;
+    }
+
+    #veille .veille-theme-content li {
+        padding: 5px 0;
+    }
+
+    #veille .veille-theme-content a {
+        color: #5630a0;
+    }
+
+    #veille .veille-news-link {
+        display: inline-block;
+        margin-top: 8px;
+        font-weight: bold;
+    }
+
     @media (max-width: 768px) {
         body {
             padding-top: 120px;
@@ -566,6 +632,7 @@
     <a href="#ecole">Site de l'école</a>
     <a href="#procedures">Procédures informatiques</a>
     <a href="#contact">Contact</a>
+    <a href="#veille">Veille informatique</a>
 </nav>
 
 <header class="violet-gradient">
@@ -902,6 +969,74 @@
         <p>LinkedIn : <a href="https://www.linkedin.com/in/ana%C3%ABl-b-2777a72a1/" target="_blank">Voir mon profil</a> ou <a href="https://www.linkedin.com/in/anael-bleurvacq/" target="_blank">Voir mon profil</a></p>
     </section>
 
+    <section id="veille">
+        <h2>Veille informatique</h2>
+        <p>Des repères pour suivre les sujets importants en programmation, cybersécurité, composants PC et intelligence artificielle.</p>
+        <p>Les liens « Actualités récentes » ouvrent une recherche en ligne pour consulter les nouvelles informations du moment.</p>
+        <p>Dernière consultation de cette page : <time id="veille-date"></time></p>
+
+        <details class="veille-accordion">
+            <summary>Déplier la veille informatique</summary>
+            <div class="veille-content">
+                <details class="veille-theme">
+                    <summary>Programmation — 5 points à suivre</summary>
+                    <div class="veille-theme-content">
+                        <ol>
+                            <li><strong>Langages et frameworks :</strong> nouvelles versions, fonctionnalités et dates de fin de support. <a href="https://github.blog/category/engineering/" target="_blank" rel="noopener noreferrer">Source : GitHub Engineering</a></li>
+                            <li><strong>Développement assisté par l’IA :</strong> usages des assistants de code, vérification des résultats et protection du code. <a href="https://github.blog/ai-and-ml/" target="_blank" rel="noopener noreferrer">Source : GitHub AI</a></li>
+                            <li><strong>Dépendances et open source :</strong> mises à jour des bibliothèques, licences et risques liés aux paquets utilisés. <a href="https://github.blog/category/security/" target="_blank" rel="noopener noreferrer">Source : GitHub Security</a></li>
+                            <li><strong>Standards du Web :</strong> évolutions de JavaScript, HTML, CSS et des API des navigateurs. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">Source : MDN</a></li>
+                            <li><strong>Qualité et déploiement :</strong> tests automatisés, intégration continue et bonnes pratiques de livraison. <a href="https://github.blog/category/developer-skills/" target="_blank" rel="noopener noreferrer">Source : GitHub</a></li>
+                        </ol>
+                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=programmation+informatique+developpement+logiciel&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes en programmation</a>
+                    </div>
+                </details>
+
+                <details class="veille-theme">
+                    <summary>Cybersécurité — 5 points à suivre</summary>
+                    <div class="veille-theme-content">
+                        <ol>
+                            <li><strong>Failles et correctifs :</strong> alertes de sécurité, logiciels concernés et correctifs à appliquer. <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener noreferrer">Source : CERT-FR</a></li>
+                            <li><strong>Rançongiciels et hameçonnage :</strong> méthodes d’attaque signalées et conseils pour les reconnaître. <a href="https://cyber.gouv.fr/actualites" target="_blank" rel="noopener noreferrer">Source : ANSSI</a></li>
+                            <li><strong>Comptes et authentification :</strong> authentification multifacteur, clés d’accès et protection des identifiants. <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/mots-de-passe" target="_blank" rel="noopener noreferrer">Source : Cybermalveillance.gouv.fr</a></li>
+                            <li><strong>Sauvegardes et reprise :</strong> sauvegardes séparées, tests de restauration et continuité d’activité. <a href="https://cyber.gouv.fr/bonnes-pratiques-protegez-vous" target="_blank" rel="noopener noreferrer">Source : ANSSI</a></li>
+                            <li><strong>Vulnérabilités connues :</strong> identifier les failles publiées qui touchent les systèmes utilisés. <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer">Source : CVE</a></li>
+                        </ol>
+                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=cybersecurite+failles+alertes&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes en cybersécurité</a>
+                    </div>
+                </details>
+
+                <details class="veille-theme">
+                    <summary>Composants PC — 5 points à suivre</summary>
+                    <div class="veille-theme-content">
+                        <ol>
+                            <li><strong>Processeurs et cartes graphiques :</strong> performances, consommation et nouveautés des gammes. <a href="https://www.tomshardware.com/news" target="_blank" rel="noopener noreferrer">Source : Tom’s Hardware</a></li>
+                            <li><strong>Mémoire vive :</strong> capacité nécessaire, génération compatible et fréquence prise en charge. <a href="https://www.crucial.com/articles/about-memory" target="_blank" rel="noopener noreferrer">Source : Crucial</a></li>
+                            <li><strong>Stockage :</strong> capacité, vitesse et endurance des SSD, notamment NVMe. <a href="https://www.tomshardware.com/best-picks/best-ssds" target="_blank" rel="noopener noreferrer">Source : Tom’s Hardware</a></li>
+                            <li><strong>Compatibilité :</strong> socket du processeur, carte mère, format du boîtier et connectique. <a href="https://www.tomshardware.com/how-to/build-a-pc" target="_blank" rel="noopener noreferrer">Guide de montage : Tom’s Hardware</a></li>
+                            <li><strong>Alimentation et refroidissement :</strong> puissance adaptée, qualité de l’alimentation et températures du système. <a href="https://www.tomshardware.com/reviews/best-psus,4229.html" target="_blank" rel="noopener noreferrer">Source : Tom’s Hardware</a></li>
+                        </ol>
+                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=composants+PC+processeur+carte+graphique+SSD&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes sur les composants PC</a>
+                    </div>
+                </details>
+
+                <details class="veille-theme">
+                    <summary>Intelligence artificielle — 5 points à suivre</summary>
+                    <div class="veille-theme-content">
+                        <ol>
+                            <li><strong>Nouveaux modèles :</strong> capacités, limites et différences entre modèles ouverts et propriétaires. <a href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer">Source : Hugging Face</a></li>
+                            <li><strong>Usages multimodaux et agents :</strong> outils capables de traiter plusieurs types de contenus ou d’enchaîner des tâches. <a href="https://deepmind.google/discover/blog/" target="_blank" rel="noopener noreferrer">Source : Google DeepMind</a></li>
+                            <li><strong>Fiabilité des réponses :</strong> erreurs, biais, qualité des évaluations et vérification des résultats générés. <a href="https://www.nist.gov/artificial-intelligence" target="_blank" rel="noopener noreferrer">Source : NIST</a></li>
+                            <li><strong>Données personnelles :</strong> données utilisées pour entraîner les modèles et informations partagées avec les outils. <a href="https://www.cnil.fr/fr/intelligence-artificielle" target="_blank" rel="noopener noreferrer">Source : CNIL</a></li>
+                            <li><strong>Règles et responsabilités :</strong> obligations européennes, transparence et usages à risque. <a href="https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">Source : Commission européenne</a></li>
+                        </ol>
+                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=intelligence+artificielle+IA+modeles+reglementation&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes sur l’IA</a>
+                    </div>
+                </details>
+            </div>
+        </details>
+    </section>
+
 </main>
 
 <footer class="violet-gradient">
@@ -925,6 +1060,14 @@
             }
         });
     });
+
+    var veilleDate = document.getElementById("veille-date");
+    if (veilleDate) {
+        veilleDate.dateTime = new Date().toISOString();
+        veilleDate.textContent = new Intl.DateTimeFormat("fr-FR", {
+            dateStyle: "long"
+        }).format(new Date());
+    }
 </script>
 
 </body>
