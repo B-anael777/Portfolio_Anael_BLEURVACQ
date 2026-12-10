@@ -195,6 +195,91 @@
         border-radius: 10px;
     }
 
+    #projets .quizzmania-zoom {
+        margin-top: 8px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 7px;
+        background: linear-gradient(to right, #c852ff, #0057ff);
+        color: white;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    #projets .quizzmania-zoom:focus-visible,
+    #projets .quizzmania-lightbox button:focus-visible {
+        outline: 3px solid white;
+        outline-offset: 3px;
+    }
+
+    #projets .quizzmania-lightbox {
+        position: fixed;
+        width: min(90vw, 1200px);
+        max-width: none;
+        max-height: 90vh;
+        padding: 44px 16px 16px;
+        overflow: auto;
+        border: 1px solid rgba(180, 160, 255, 0.65);
+        border-radius: 14px;
+        background: #101426;
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    #projets .quizzmania-lightbox[open] {
+        animation: quizzmania-zoom-in 220ms ease-out;
+    }
+
+    #projets .quizzmania-lightbox::backdrop {
+        background: rgba(5, 8, 20, 0.82);
+        backdrop-filter: blur(4px);
+    }
+
+    #projets .quizzmania-lightbox img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: calc(90vh - 76px);
+        height: auto;
+        margin: 0 auto;
+        border-radius: 8px;
+    }
+
+    #projets .quizzmania-lightbox form {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        margin: 0;
+    }
+
+    #projets .quizzmania-lightbox button {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        background: #252943;
+        color: white;
+        font-size: 1.3rem;
+        cursor: pointer;
+    }
+
+    @keyframes quizzmania-zoom-in {
+        from {
+            opacity: 0;
+            transform: scale(0.82);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #projets .quizzmania-lightbox[open] {
+            animation: none;
+        }
+    }
+
     #projets .quizzmania-gallery figcaption {
         margin-top: 6px;
         color: #dff8ff;
@@ -713,10 +798,12 @@
             <div class="quizzmania-gallery">
                 <figure>
                     <img src="quizzmania-accueil.png" alt="Page d’accueil de QuizzMania avec la question du jour et les thèmes de quiz">
+                    <button class="quizzmania-zoom" type="button" aria-haspopup="dialog" aria-controls="quizzmania-accueil-dialog">Agrandir</button>
                     <figcaption>Accueil et question du jour</figcaption>
                 </figure>
                 <figure>
                     <img src="quizzmania-quiz.png" alt="Exemple de question dans un quiz QuizzMania">
+                    <button class="quizzmania-zoom" type="button" aria-haspopup="dialog" aria-controls="quizzmania-quiz-dialog">Agrandir</button>
                     <figcaption>Exemple de quiz</figcaption>
                 </figure>
                 <figure>
@@ -724,6 +811,18 @@
                     <figcaption>Équipe et langages du projet</figcaption>
                 </figure>
             </div>
+            <dialog class="quizzmania-lightbox" id="quizzmania-accueil-dialog" aria-label="Capture agrandie de l’accueil de QuizzMania">
+                <form method="dialog">
+                    <button type="submit" aria-label="Fermer l’image agrandie">&times;</button>
+                </form>
+                <img src="quizzmania-accueil.png" alt="Page d’accueil de QuizzMania avec la question du jour et les thèmes de quiz">
+            </dialog>
+            <dialog class="quizzmania-lightbox" id="quizzmania-quiz-dialog" aria-label="Capture agrandie d’un quiz QuizzMania">
+                <form method="dialog">
+                    <button type="submit" aria-label="Fermer l’image agrandie">&times;</button>
+                </form>
+                <img src="quizzmania-quiz.png" alt="Exemple de question dans un quiz QuizzMania">
+            </dialog>
         </div>
 
         <div class="projet">
@@ -807,6 +906,25 @@
 <footer class="violet-gradient">
     &copy; 2026 Anael BLEURVACQ | Tous droits pas réservés
 </footer>
+
+<script>
+    document.querySelectorAll(".quizzmania-zoom").forEach(function (button) {
+        button.addEventListener("click", function () {
+            var dialog = document.getElementById(button.getAttribute("aria-controls"));
+            if (dialog) {
+                dialog.showModal();
+            }
+        });
+    });
+
+    document.querySelectorAll(".quizzmania-lightbox").forEach(function (dialog) {
+        dialog.addEventListener("click", function (event) {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
