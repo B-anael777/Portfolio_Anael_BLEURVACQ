@@ -428,6 +428,105 @@
         padding: 4px 0;
     }
 
+    #grille-synthese {
+        overflow: visible;
+        border: 2px solid transparent;
+        background:
+            linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)) padding-box,
+            linear-gradient(to right, #c852ff, #0057ff) border-box;
+    }
+
+    #grille-synthese .grille-synthese-details {
+        margin-top: 16px;
+        border: 1px solid rgba(115, 56, 205, 0.24);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.88);
+        overflow: hidden;
+    }
+
+    #grille-synthese .grille-synthese-details > summary {
+        padding: 14px 18px;
+        background: linear-gradient(to right, #c852ff, #0057ff);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #grille-synthese .grille-synthese-details > summary:focus-visible,
+    #grille-synthese .grille-agrandir:focus-visible,
+    #grille-synthese .grille-synthese-dialog button:focus-visible {
+        outline: 3px solid #ffd600;
+        outline-offset: 3px;
+    }
+
+    #grille-synthese .grille-synthese-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 16px 16px 0;
+    }
+
+    #grille-synthese .grille-agrandir {
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    #grille-synthese .grille-preview {
+        display: block;
+        width: calc(100% - 32px);
+        height: 620px;
+        margin: 16px;
+        border: 1px solid rgba(115, 56, 205, 0.24);
+        border-radius: 8px;
+        background: white;
+    }
+
+    #grille-synthese .grille-synthese-dialog {
+        width: 95vw;
+        max-width: none;
+        height: 92vh;
+        max-height: none;
+        padding: 44px 10px 10px;
+        border: 2px solid transparent;
+        border-radius: 14px;
+        background:
+            linear-gradient(#101426, #101426) padding-box,
+            linear-gradient(to right, #ffd600, #c852ff, #0057ff) border-box;
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    #grille-synthese .grille-synthese-dialog::backdrop {
+        background: rgba(5, 8, 20, 0.82);
+        backdrop-filter: blur(5px);
+    }
+
+    #grille-synthese .grille-synthese-dialog form {
+        position: absolute;
+        top: 7px;
+        right: 8px;
+        margin: 0;
+    }
+
+    #grille-synthese .grille-synthese-dialog button {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        background: #252943;
+        color: white;
+        font-size: 1.3rem;
+        cursor: pointer;
+    }
+
+    #grille-synthese .grille-synthese-dialog iframe {
+        width: 100%;
+        height: calc(92vh - 54px);
+        border: 0;
+        border-radius: 8px;
+        background: white;
+    }
+
     .placeholder {
         color: #555;
         font-style: italic;
@@ -575,6 +674,21 @@
 
         .options-bts {
             grid-template-columns: 1fr;
+        }
+
+        #grille-synthese .grille-preview {
+            height: 480px;
+        }
+
+        #grille-synthese .grille-synthese-dialog {
+            width: 100vw;
+            height: 94vh;
+            padding: 44px 6px 6px;
+            box-sizing: border-box;
+        }
+
+        #grille-synthese .grille-synthese-dialog iframe {
+            height: calc(94vh - 50px);
         }
 
         .photo-profil img {
@@ -797,6 +911,28 @@
         </div>
     </section>
 
+    <section id="grille-synthese">
+        <h2>Grille de synthèse - Épreuve E4</h2>
+        <p>Tableau de synthèse BTS SIO SLAM reprenant les compétences mises en œuvre pendant la formation.</p>
+
+        <details class="grille-synthese-details">
+            <summary>Afficher / réduire ma grille de synthèse</summary>
+            <div class="grille-synthese-actions">
+                <a href="Anael-BLEURVACQ-SLAM-St-Aspais-grille-synthese.xlsx" class="btn violet-gradient" download>Télécharger la grille Excel</a>
+                <a href="Anael-BLEURVACQ-SLAM-St-Aspais-grille-synthese.pdf" class="btn violet-gradient" target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a>
+                <button class="btn violet-gradient grille-agrandir" type="button" aria-haspopup="dialog" aria-controls="grille-synthese-dialog">Agrandir la grille</button>
+            </div>
+            <iframe class="grille-preview" src="Anael-BLEURVACQ-SLAM-St-Aspais-grille-synthese.pdf#view=FitH" title="Aperçu de la grille de synthèse BTS SIO SLAM"></iframe>
+        </details>
+
+        <dialog class="grille-synthese-dialog" id="grille-synthese-dialog" aria-label="Grille de synthèse agrandie">
+            <form method="dialog">
+                <button type="submit" aria-label="Fermer la grille agrandie">&times;</button>
+            </form>
+            <iframe src="Anael-BLEURVACQ-SLAM-St-Aspais-grille-synthese.pdf#view=FitH" title="Grille de synthèse BTS SIO SLAM agrandie"></iframe>
+        </dialog>
+    </section>
+
     <section id="projets">
         <h2>Projets informatiques réalisés</h2>
 
@@ -976,7 +1112,7 @@
         <p>Dernière consultation de cette page : <time id="veille-date"></time></p>
 
         <details class="veille-accordion">
-            <summary>Déplier la veille informatique</summary>
+            <summary>Veille informatique</summary>
             <div class="veille-content">
                 <details class="veille-theme">
                     <summary>Programmation - 5 points à suivre</summary>
@@ -1044,6 +1180,21 @@
 </footer>
 
 <script>
+    var grilleAgrandir = document.querySelector(".grille-agrandir");
+    var grilleDialog = document.getElementById("grille-synthese-dialog");
+
+    if (grilleAgrandir && grilleDialog) {
+        grilleAgrandir.addEventListener("click", function () {
+            grilleDialog.showModal();
+        });
+
+        grilleDialog.addEventListener("click", function (event) {
+            if (event.target === grilleDialog) {
+                grilleDialog.close();
+            }
+        });
+    }
+
     document.querySelectorAll(".quizzmania-zoom").forEach(function (button) {
         button.addEventListener("click", function () {
             var dialog = document.getElementById(button.getAttribute("aria-controls"));
