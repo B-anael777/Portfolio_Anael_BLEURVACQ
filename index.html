@@ -623,6 +623,16 @@
         font-weight: bold;
     }
 
+    #veille .problematique-veille {
+        margin: 16px 0;
+        padding: 14px 16px;
+        border-left: 5px solid #0057ff;
+        border-radius: 8px;
+        background: rgba(240, 233, 251, 0.95);
+        color: #4d3679;
+        font-size: 1.05rem;
+    }
+
     @media (max-width: 768px) {
         body {
             padding-top: 120px;
@@ -1107,66 +1117,67 @@
 
     <section id="veille">
         <h2>Veille informatique</h2>
-        <p>Des repères pour suivre les sujets importants en programmation, cybersécurité, composants PC et intelligence artificielle.</p>
-        <p>Les liens « Actualités récentes » ouvrent une recherche en ligne pour consulter les nouvelles informations du moment.</p>
+        <p>Analyse de l’impact de l’intelligence artificielle sur les marchés : entreprises, emplois, réactions des investisseurs et concurrence entre ChatGPT et Claude.</p>
+        <p>Cette veille distingue les faits, les anticipations des marchés et les peurs des utilisateurs.</p>
+        <p class="problematique-veille"><strong>Problématique :</strong> en quoi l’essor de l’intelligence artificielle transforme-t-il les marchés et leurs acteurs, et pourquoi les anticipations, les peurs ou la rivalité entre services comme ChatGPT et Claude peuvent-elles provoquer des réactions financières brutales ?</p>
         <p>Dernière consultation de cette page : <time id="veille-date"></time></p>
 
         <details class="veille-accordion">
             <summary>Veille informatique</summary>
             <div class="veille-content">
                 <details class="veille-theme">
-                    <summary>Programmation - 5 points à suivre</summary>
+                    <summary>1. En quoi l’IA modifie-t-elle les marchés ?</summary>
                     <div class="veille-theme-content">
                         <ol>
-                            <li><strong>Langages et frameworks :</strong> nouvelles versions, fonctionnalités et dates de fin de support. <a href="https://github.blog/category/engineering/" target="_blank" rel="noopener noreferrer">Source : GitHub Engineering</a></li>
-                            <li><strong>Développement assisté par l’IA :</strong> usages des assistants de code, vérification des résultats et protection du code. <a href="https://github.blog/ai-and-ml/" target="_blank" rel="noopener noreferrer">Source : GitHub AI</a></li>
-                            <li><strong>Dépendances et open source :</strong> mises à jour des bibliothèques, licences et risques liés aux paquets utilisés. <a href="https://github.blog/category/security/" target="_blank" rel="noopener noreferrer">Source : GitHub Security</a></li>
-                            <li><strong>Standards du Web :</strong> évolutions de JavaScript, HTML, CSS et des API des navigateurs. <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">Source : MDN</a></li>
-                            <li><strong>Qualité et déploiement :</strong> tests automatisés, intégration continue et bonnes pratiques de livraison. <a href="https://github.blog/category/developer-skills/" target="_blank" rel="noopener noreferrer">Source : GitHub</a></li>
+                            <li><strong>Gain de productivité :</strong> l’IA automatise une partie des tâches répétitives et aide les salariés à produire plus rapidement. Les entreprises peuvent réduire certains coûts, mais doivent aussi investir dans les outils, la formation et la sécurité.</li>
+                            <li><strong>Gagnants et perdants :</strong> les entreprises des puces, du cloud et des modèles peuvent gagner en valeur, tandis que les secteurs concurrencés par l’IA peuvent perdre des clients ou voir leurs marges diminuer.</li>
+                            <li><strong>Transformation des métiers :</strong> certains postes sont automatisés, d’autres évoluent. Les compétences liées à l’utilisation, au contrôle et à la vérification des résultats deviennent importantes.</li>
+                            <li><strong>Investissements élevés :</strong> les modèles exigent des centres de données, des processeurs, de l’électricité et des financements importants. Le marché valorise fortement les acteurs les mieux placés.</li>
+                            <li><strong>Nuance économique :</strong> une hausse de la valeur en bourse ne prouve pas immédiatement une hausse équivalente des revenus ou des bénéfices. Il faut comparer les annonces aux résultats réels.</li>
                         </ol>
-                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=programmation+informatique+developpement+logiciel&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes en programmation</a>
+                        <a class="veille-news-link" href="https://www.oecd.org/en/topics/sub-issues/artificial-intelligence-and-the-future-of-work.html" target="_blank" rel="noopener noreferrer">Voir l’analyse de l’OCDE sur l’IA et le travail</a>
                     </div>
                 </details>
 
                 <details class="veille-theme">
-                    <summary>Cybersécurité - 5 points à suivre</summary>
+                    <summary>2. Quelles peurs l’IA fait-elle apparaître ?</summary>
                     <div class="veille-theme-content">
                         <ol>
-                            <li><strong>Failles et correctifs :</strong> alertes de sécurité, logiciels concernés et correctifs à appliquer. <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener noreferrer">Source : CERT-FR</a></li>
-                            <li><strong>Rançongiciels et hameçonnage :</strong> méthodes d’attaque signalées et conseils pour les reconnaître. <a href="https://cyber.gouv.fr/actualites" target="_blank" rel="noopener noreferrer">Source : ANSSI</a></li>
-                            <li><strong>Comptes et authentification :</strong> authentification multifacteur, clés d’accès et protection des identifiants. <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/mots-de-passe" target="_blank" rel="noopener noreferrer">Source : Cybermalveillance.gouv.fr</a></li>
-                            <li><strong>Sauvegardes et reprise :</strong> sauvegardes séparées, tests de restauration et continuité d’activité. <a href="https://cyber.gouv.fr/bonnes-pratiques-protegez-vous" target="_blank" rel="noopener noreferrer">Source : ANSSI</a></li>
-                            <li><strong>Vulnérabilités connues :</strong> identifier les failles publiées qui touchent les systèmes utilisés. <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer">Source : CVE</a></li>
+                            <li><strong>Perte d’emploi :</strong> les personnes craignent que certains métiers soient remplacés. Dans les faits, les emplois évoluent souvent plus progressivement qu’ils ne disparaissent tous immédiatement.</li>
+                            <li><strong>Baisse des revenus dans certains secteurs :</strong> les investisseurs peuvent anticiper une baisse de demande pour les logiciels, services ou contenus remplacés par l’IA.</li>
+                            <li><strong>Fiabilité des réponses :</strong> une IA peut inventer des informations appelées hallucinations. Les entreprises doivent vérifier les résultats avant toute décision importante.</li>
+                            <li><strong>Données personnelles et secret professionnel :</strong> envoyer des documents confidentiels à un outil peut exposer des données si les règles d’utilisation ne sont pas maîtrisées.</li>
+                            <li><strong>Concentration du marché :</strong> quelques grands acteurs contrôlent les puces, les modèles et les infrastructures. Cela crée des risques de dépendance et de hausse des prix.</li>
                         </ol>
-                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=cybersecurite+failles+alertes&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes en cybersécurité</a>
+                        <a class="veille-news-link" href="https://www.nist.gov/ai" target="_blank" rel="noopener noreferrer">Consulter les recommandations du NIST sur la confiance dans l’IA</a>
                     </div>
                 </details>
 
                 <details class="veille-theme">
-                    <summary>Composants PC - 5 points à suivre</summary>
+                    <summary>3. Pourquoi les cours peuvent-ils monter ou chuter brutalement ?</summary>
                     <div class="veille-theme-content">
                         <ol>
-                            <li><strong>Processeurs et cartes graphiques :</strong> performances, consommation et nouveautés des gammes. <a href="https://www.tomshardware.com/news" target="_blank" rel="noopener noreferrer">Source : Tom’s Hardware</a></li>
-                            <li><strong>Mémoire vive :</strong> capacité nécessaire, génération compatible et fréquence prise en charge. <a href="https://www.crucial.com/articles/about-memory" target="_blank" rel="noopener noreferrer">Source : Crucial</a></li>
-                            <li><strong>Stockage :</strong> capacité, vitesse et endurance des SSD, notamment NVMe. <a href="https://www.tomshardware.com/best-picks/best-ssds" target="_blank" rel="noopener noreferrer">Source : Tom’s Hardware</a></li>
-                            <li><strong>Compatibilité :</strong> socket du processeur, carte mère, format du boîtier et connectique. <a href="https://www.tomshardware.com/how-to/build-a-pc" target="_blank" rel="noopener noreferrer">Guide de montage : Tom’s Hardware</a></li>
-                            <li><strong>Alimentation et refroidissement :</strong> puissance adaptée, qualité de l’alimentation et températures du système. <a href="https://www.tomshardware.com/reviews/best-psus,4229.html" target="_blank" rel="noopener noreferrer">Source : Tom’s Hardware</a></li>
+                            <li><strong>Révision des anticipations :</strong> une action varie selon les bénéfices futurs que les investisseurs pensent obtenir. Une nouvelle information peut modifier fortement cette estimation.</li>
+                            <li><strong>Effet de nouveauté :</strong> l’annonce d’un nouveau modèle peut provoquer une vague d’achat. Les investisseurs veulent anticiper celui qui dominera le marché.</li>
+                            <li><strong>Peur de substitution :</strong> si une entreprise semble menacée par un outil plus efficace, les investisseurs peuvent vendre massivement ses actions, même avant que ses revenus baissent réellement.</li>
+                            <li><strong>Trading automatisé :</strong> les algorithmes peuvent amplifier un mouvement initial en ajoutant rapidement des ordres de vente ou d’achat.</li>
+                            <li><strong>Réaction excessive possible :</strong> l’émotion peut faire dépasser la réponse rationnelle. Les cours peuvent ensuite remonter lorsque le marché mesure mieux les effets réels.</li>
                         </ol>
-                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=composants+PC+processeur+carte+graphique+SSD&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes sur les composants PC</a>
+                        <a class="veille-news-link" href="https://www.sec.gov/education" target="_blank" rel="noopener noreferrer">Comprendre les risques du marché boursier avec la SEC</a>
                     </div>
                 </details>
 
                 <details class="veille-theme">
-                    <summary>Intelligence artificielle - 5 points à suivre</summary>
+                    <summary>4. Bataille ChatGPT contre Claude : que montre Google ?</summary>
                     <div class="veille-theme-content">
                         <ol>
-                            <li><strong>Nouveaux modèles :</strong> capacités, limites et différences entre modèles ouverts et propriétaires. <a href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer">Source : Hugging Face</a></li>
-                            <li><strong>Usages multimodaux et agents :</strong> outils capables de traiter plusieurs types de contenus ou d’enchaîner des tâches. <a href="https://deepmind.google/discover/blog/" target="_blank" rel="noopener noreferrer">Source : Google DeepMind</a></li>
-                            <li><strong>Fiabilité des réponses :</strong> erreurs, biais, qualité des évaluations et vérification des résultats générés. <a href="https://www.nist.gov/artificial-intelligence" target="_blank" rel="noopener noreferrer">Source : NIST</a></li>
-                            <li><strong>Données personnelles :</strong> données utilisées pour entraîner les modèles et informations partagées avec les outils. <a href="https://www.cnil.fr/fr/intelligence-artificielle" target="_blank" rel="noopener noreferrer">Source : CNIL</a></li>
-                            <li><strong>Règles et responsabilités :</strong> obligations européennes, transparence et usages à risque. <a href="https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">Source : Commission européenne</a></li>
+                            <li><strong>Deux stratégies :</strong> OpenAI développe ChatGPT comme assistant généraliste, tandis qu’Anthropic présente Claude comme modèle conçu pour être utile, fiable et sûr. <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI</a> — <a href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer">Claude</a></li>
+                            <li><strong>Usages différents :</strong> le gain peut venir de l’écriture, du code, du travail sur les documents ou des agents. Chaque entreprise cherche à devenir l’outil utilisé au quotidien.</li>
+                            <li><strong>Popularité recherchée :</strong> Google Trends permet de comparer le nombre de recherches pour ChatGPT, Claude et les autres outils. Cette donnée mesure l’attention du public, pas directement les ventes ni les parts de marché.</li>
+                            <li><strong>Signaux à suivre :</strong> nouvelles fonctionnalités, baisse des prix, abonnements professionnels, intégrations aux entreprises, fiabilité, sécurité et revenus publiés par les acteurs.</li>
+                            <li><strong>Concurrence utile :</strong> cette bataille pousse les modèles à progresser et peut réduire les prix, mais les annonces agressives peuvent aussi renforcer artificiellement l’attente des utilisateurs et des investisseurs.</li>
                         </ol>
-                        <a class="veille-news-link" href="https://www.bing.com/news/search?q=intelligence+artificielle+IA+modeles+reglementation&amp;setlang=fr-FR" target="_blank" rel="noopener noreferrer">Voir les actualités récentes sur l’IA</a>
+                        <a class="veille-news-link" href="https://trends.google.com/trends/explore?q=ChatGPT,Claude&amp;hl=fr" target="_blank" rel="noopener noreferrer">Comparer les recherches Google pour ChatGPT et Claude</a>
                     </div>
                 </details>
             </div>
