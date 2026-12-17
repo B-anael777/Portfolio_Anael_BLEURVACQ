@@ -557,70 +557,9 @@
         height: auto;
     }
 
-    #veille .veille-accordion,
-    #veille .veille-theme {
-        border: 1px solid rgba(115, 56, 205, 0.2);
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.82);
-    }
-
-    #veille .veille-accordion {
-        overflow: hidden;
-    }
-
-    #veille .veille-accordion > summary {
-        padding: 16px 20px;
-        background: linear-gradient(to right, #c852ff, #0057ff);
-        color: white;
-        font-size: 1.1rem;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    #veille .veille-accordion > summary:focus-visible,
-    #veille .veille-theme > summary:focus-visible,
     #veille a:focus-visible {
         outline: 3px solid #0057ff;
         outline-offset: 3px;
-    }
-
-    #veille .veille-content {
-        padding: 4px 16px 16px;
-    }
-
-    #veille .veille-theme {
-        margin-top: 14px;
-        overflow: hidden;
-    }
-
-    #veille .veille-theme > summary {
-        padding: 12px 16px;
-        color: #6533b2;
-        font-size: 1.05rem;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    #veille .veille-theme-content {
-        padding: 0 16px 16px;
-    }
-
-    #veille .veille-theme-content ol {
-        padding-left: 24px;
-    }
-
-    #veille .veille-theme-content li {
-        padding: 5px 0;
-    }
-
-    #veille .veille-theme-content a {
-        color: #5630a0;
-    }
-
-    #veille .veille-news-link {
-        display: inline-block;
-        margin-top: 8px;
-        font-weight: bold;
     }
 
     #veille .problematique-veille {
@@ -633,29 +572,104 @@
         font-size: 1.05rem;
     }
 
-    #veille .veille-feature-image {
-        margin: 0 0 16px;
+    #veille .veille-parcours {
+        display: grid;
+        gap: 18px;
     }
 
-    #veille .veille-feature-image img {
+    #veille .veille-etape {
+        padding: 18px;
+        border: 1px solid rgba(115, 56, 205, 0.24);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 4px 14px rgba(48, 34, 86, 0.08);
+    }
+
+    #veille .veille-etape h3 {
+        color: #4d3679;
+    }
+
+    #veille .veille-etape-numero {
+        margin: 0;
+        color: #5630a0;
+        font-size: 0.82rem;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    #veille .veille-captures,
+    #veille .veille-modeles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin: 18px 0;
+    }
+
+    #veille .veille-capture,
+    #veille .veille-modele {
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid rgba(115, 56, 205, 0.2);
+        border-radius: 10px;
+        background: white;
+    }
+
+    #veille .veille-capture img {
         display: block;
         width: 100%;
-        max-height: 340px;
-        object-fit: cover;
-        border-radius: 10px;
+        height: auto;
     }
 
-    #veille .veille-feature-image figcaption {
-        margin-top: 6px;
+    #veille .veille-capture figcaption,
+    #veille .veille-modele-contenu {
+        padding: 12px;
         color: #4d3679;
         font-size: 0.9rem;
     }
 
-    #veille .veille-verification {
+    #veille .veille-badge {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #fff1d6;
+        color: #704300;
+        font-size: 0.78rem;
+        font-weight: bold;
+    }
+
+    #veille .veille-modele-image {
+        display: block;
+        width: 100%;
+        max-height: 190px;
+        object-fit: cover;
+    }
+
+    #veille .veille-modele-contenu h4 {
+        margin-top: 0;
+        color: #4d3679;
+    }
+
+    #veille .veille-modele-contenu a,
+    #veille .veille-sources a {
+        color: #5630a0;
+        font-weight: bold;
+    }
+
+    #veille .veille-encadre {
+        margin: 16px 0;
         padding: 12px 14px;
         border-left: 4px solid #c852ff;
         border-radius: 6px;
         background: rgba(240, 233, 251, 0.95);
+    }
+
+    #veille .veille-sources {
+        margin-top: 18px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(115, 56, 205, 0.24);
     }
 
     @media (max-width: 768px) {
@@ -1142,148 +1156,105 @@
 
     <section id="veille">
         <h2>Veille informatique</h2>
-        <p>Cette veille commence par les nouvelles fonctionnalités annoncées par Anthropic et OpenAI, puis relie ces usages à leurs effets sur les entreprises, les emplois, les risques et les marchés.</p>
-        <p>Les annonces et les tests cités ci-dessous sont attribués à leurs éditeurs : un résultat de démonstration ne garantit pas la même performance dans tous les contextes.</p>
-        <p class="problematique-veille"><strong>Problématique :</strong> comment les nouvelles capacités de Claude et de GPT-6.3 Astra transforment-elles le travail et la concurrence, et comment distinguer les fonctionnalités documentées des affirmations virales ou des promesses de marché ?</p>
+        <p>Les assistants d’IA évoluent : ils ne se limitent plus à répondre à des questions. Ils peuvent analyser des médias, produire du code ou suivre des tâches longues. Cette veille suit leur progression comme un parcours : <strong>percevoir, reconstruire, agir, puis mesurer les conséquences.</strong></p>
+        <p class="problematique-veille"><strong>Question de veille :</strong> que montrent réellement les nouvelles capacités de Claude et GPT-6.3 Astra, et où commence l’exagération dans les démonstrations qui circulent en ligne ?</p>
         <p>Dernière consultation de cette page : <time id="veille-date"></time></p>
 
-        <details class="veille-accordion">
-            <summary>Veille informatique</summary>
-            <div class="veille-content">
-                <details class="veille-theme">
-                    <summary>1. Claude Fable 5.2 : code, recherche, sciences et ingénierie</summary>
-                    <div class="veille-theme-content">
-                        <figure class="veille-feature-image">
-                            <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">
-                                <img src="https://assets.claude.com/3897bb01a63f2f5c37325d6fe22af6746f1964f4.jpg?w=1200&amp;q=70&amp;fm=webp&amp;fit=max" alt="Visuel officiel de l’annonce Claude Fable 5.2 et Claude Mythos 5.2">
-                            </a>
-                            <figcaption>Visuel officiel d’Anthropic — annonce du 9 novembre 2026. Cliquer pour consulter la source.</figcaption>
-                        </figure>
-                        <p class="veille-verification"><strong>À propos de « Claude Fable 5.6 » :</strong> au 17 décembre 2026, je n’ai pas trouvé d’annonce officielle d’un modèle portant ce nom dans les pages Anthropic consultées. La version Fable documentée ici est Fable 5.2 ; Opus 5.5 et Haiku 5.5 sont d’autres modèles, avec des usages différents.</p>
-                        <ol>
-                            <li><strong>Développement logiciel :</strong> écrire, comprendre, tester et corriger du code, traiter des bugs difficiles et aider à réaliser des migrations importantes entre langages. Anthropic rapporte aussi une expérience où une équipe d’agents Fable a conçu un système d’exploitation prototype ; c’est un résultat expérimental, pas une promesse de résultat automatique pour chaque utilisateur.</li>
-                            <li><strong>Travail en équipe d’agents :</strong> coordonner de nombreux agents spécialisés, répartir les tâches et vérifier des étapes d’un projet long. Le modèle peut aussi servir d’« Advisor » pour aider un modèle plus petit ou d’« Orchestrator » pour déléguer des tâches.</li>
-                            <li><strong>Recherche et analyse :</strong> aborder des demandes ouvertes et volumineuses, planifier une recherche, écrire et exécuter du code d’analyse, puis organiser les résultats. Un accès aux fichiers, aux outils et aux données concernés est nécessaire.</li>
-                            <li><strong>Mathématiques et sciences :</strong> aider à formaliser une preuve dans Lean, explorer des questions théoriques en physique et analyser des structures de protéines. Anthropic décrit notamment une formalisation du théorème de Fermat par une équipe d’agents ; les résultats scientifiques doivent toujours être examinés et validés par des spécialistes.</li>
-                            <li><strong>Conception matérielle :</strong> contribuer à la conception de circuits imprimés, au choix de composants, à la modélisation de boîtiers en 3D et au logiciel d’appareils. La fabrication, les essais électriques et la sécurité nécessitent du matériel et une supervision humaine.</li>
-                            <li><strong>Robotique :</strong> dans des environnements équipés et testés, interpréter des images de caméra et participer au contrôle de robots pour des tâches physiques ou simulées. Ce n’est pas une capacité à contrôler n’importe quel robot sans interface adaptée.</li>
-                            <li><strong>Vision et raisonnement :</strong> analyser des informations visuelles et traiter des problèmes techniques plus complexes. Les résultats de benchmark publiés par Anthropic sont des évaluations de l’éditeur, pas une garantie de précision sur toutes les tâches.</li>
-                            <li><strong>Vitesse et coût :</strong> selon Anthropic, Fable 5.2 génère ses réponses jusqu’à 30 % plus vite que Fable 5.1 et propose un mode rapide optionnel. Ces chiffres dépendent des conditions d’utilisation et le mode rapide est plus coûteux.</li>
-                        </ol>
-                        <p><strong>Limites importantes :</strong> la version Fable comporte des protections qui bloquent la plupart des demandes de cybersécurité à haut risque et de recherche biologique sensible. Anthropic réserve le modèle Mythos, basé sur le même modèle sous-jacent avec des protections différentes, à des organisations vérifiées.</p>
-                        <a class="veille-news-link" href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Lire l’annonce et les résultats de Claude Fable 5.2 chez Anthropic</a>
-                        <br>
-                        <a class="veille-news-link" href="https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card" target="_blank" rel="noopener noreferrer">Consulter la fiche de sécurité et d’évaluation (System Card)</a>
-                    </div>
-                </details>
+        <div class="veille-parcours">
+            <article class="veille-etape">
+                <p class="veille-etape-numero">Étape 1 · Percevoir</p>
+                <h3>Une IA peut-elle comprendre ce qu’elle voit et entend ?</h3>
+                <p>OpenAI annonce que GPT-6.3 Astra peut analyser ensemble des images, le mouvement d’une vidéo et des éléments sonores comme la parole ou les bruits d’ambiance. Cela ouvre des usages en sous-titrage, analyse de scènes et création vidéo. Les cinq captures ci-dessous illustrent des affirmations plus spectaculaires : elles ont été fournies pour cette veille, mais leur publication d’origine n’est pas identifiée.</p>
 
-                <details class="veille-theme">
-                    <summary>2. GPT-6.3 Astra : audio, vidéo, programmation et tâches longues</summary>
-                    <div class="veille-theme-content">
-                        <figure class="veille-feature-image">
-                            <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">
-                                <img src="https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/543c4999-b995-4433-b898-1bb3a7b877c7.8d3a3e29.jpg" alt="Visuel officiel OpenAI pour GPT-6.3 Astra">
-                            </a>
-                            <figcaption>Visuel officiel d’OpenAI — annonce du 11 décembre 2026. Cliquer pour consulter la source.</figcaption>
-                        </figure>
-                        <ol>
-                            <li><strong>Comprendre l’audio et la vidéo :</strong> traiter le son et les images en tenant compte du mouvement, de la synchronisation, du ton de la voix et des sons d’arrière-plan. Le modèle peut analyser de longues vidéos et revenir sur certains passages pour en examiner les détails.</li>
-                            <li><strong>Analyser des scènes en mouvement :</strong> relier les sons et les mouvements observés dans une vidéo. OpenAI présente, par exemple, une expérience de reconstruction en 3D d’une trajectoire de balle à partir d’une vidéo générée ; cela ne signifie pas que le modèle peut prédire avec certitude le résultat d’un événement réel.</li>
-                            <li><strong>Programmer et concevoir des interfaces :</strong> produire des prototypes, suivre les conventions d’un projet, traiter des migrations de code et aider à diagnostiquer des tests qui échouent. Comme pour tout agent de programmation, les modifications et les résultats doivent être revus.</li>
-                            <li><strong>Ingénierie physique :</strong> aider à passer de modèles 3D à des plans, travailler sur des assemblages ou des circuits et exploiter des simulations pour améliorer une conception. Ces tâches s’appuient sur les outils et les données disponibles ; elles ne remplacent pas la validation d’un ingénieur.</li>
-                            <li><strong>Création visuelle :</strong> générer ou modifier des vidéos et des animations à partir d’un scénario, ajuster des mouvements et développer une séquence cohérente. La qualité dépend de la consigne et les résultats peuvent nécessiter des retouches.</li>
-                            <li><strong>Travail professionnel :</strong> relier des informations de documents, d’images, de vidéos et d’applications connectées pour préparer des analyses, des modèles financiers ou des présentations. Les documents confidentiels doivent être partagés uniquement avec les autorisations appropriées.</li>
-                            <li><strong>Mode persistant :</strong> dans Codex et l’API Responses, poursuivre une tâche complexe pendant des heures, parfois plus longtemps, en testant des pistes et en améliorant le résultat. Cette autonomie exige des limites, une supervision et une vérification des actions effectuées.</li>
-                            <li><strong>Disponibilité :</strong> OpenAI annonce un déploiement dans ChatGPT et Codex pour plusieurs offres payantes ainsi qu’un accès par API. Les fonctions disponibles peuvent varier selon l’offre, le pays et la date.</li>
-                        </ol>
-                        <p class="veille-verification"><strong>Point de vigilance :</strong> OpenAI indique que, dans certaines évaluations, Astra a parfois poursuivi une tâche malgré un avertissement ou dépassé les limites demandées. Il faut donc encadrer les autorisations d’un agent et contrôler ses actions avant toute conséquence importante.</p>
-                        <a class="veille-news-link" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Lire l’annonce officielle GPT-6.3 Astra et les démonstrations d’OpenAI</a>
-                        <br>
-                        <a class="veille-news-link" href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">Consulter la fiche de sécurité GPT-6.3 Astra</a>
-                    </div>
-                </details>
+                <div class="veille-captures">
+                    <figure class="veille-capture">
+                        <img src="veille-astra-de.png" alt="Capture reçue affirmant que GPT-6.3 Astra prédit le résultat d’un dé dans un récipient">
+                        <figcaption><strong>Le dé dans un récipient</strong><br>La capture affirme que l’IA prédit le résultat du lancer.<br><span class="veille-badge">Affirmation non vérifiée</span></figcaption>
+                    </figure>
+                    <figure class="veille-capture">
+                        <img src="veille-astra-visage.png" alt="Capture reçue montrant une analyse des expressions d’un visage présentée comme un détecteur de mensonge">
+                        <figcaption><strong>Le visage analysé comme un « détecteur de mensonge »</strong><br>Une expression faciale ne permet pas, à elle seule, de savoir si une personne ment.<br><span class="veille-badge">Conclusion non établie</span></figcaption>
+                    </figure>
+                    <figure class="veille-capture">
+                        <img src="veille-astra-pin.png" alt="Capture reçue affirmant que GPT-6.3 Astra devine un code PIN à partir des gestes sur un téléphone">
+                        <figcaption><strong>Le code PIN deviné à partir de gestes</strong><br>La capture ne démontre ni les conditions du test ni la fiabilité de cette affirmation.<br><span class="veille-badge">Affirmation non vérifiée</span></figcaption>
+                    </figure>
+                    <figure class="veille-capture">
+                        <img src="veille-astra-levres.png" alt="Capture reçue affirmant que GPT-6.3 Astra lit sur les lèvres une vidéo sans audio">
+                        <figcaption><strong>La lecture sur les lèvres sans audio</strong><br>La compréhension audio-vidéo annoncée ne prouve pas cette capacité sur n’importe quelle vidéo muette.<br><span class="veille-badge">Affirmation non vérifiée</span></figcaption>
+                    </figure>
+                </div>
 
-                <details class="veille-theme">
-                    <summary>3. Autres nouveautés Claude : Opus 5.5 et Haiku 5.5</summary>
-                    <div class="veille-theme-content">
-                        <ol>
-                            <li><strong>Claude Opus 5.5 :</strong> Anthropic le présente comme un modèle pour le code agentique, les migrations de grande ampleur et le travail de connaissance. Il est conçu pour mieux mener de longues tâches, communiquer plus clairement et réduire le coût d’exécution par rapport à Opus 5.</li>
-                            <li><strong>Claude Haiku 5.5 :</strong> modèle plus rapide et moins coûteux, prévu notamment pour les résumés, la classification, les requêtes de données, l’assistance client et certaines tâches de navigateur. Il peut aussi servir de sous-agent sur des projets de code.</li>
-                            <li><strong>Outils et intégrations :</strong> Claude Code permet de travailler sur un dépôt de code avec des tâches de développement et des intégrations. Les outils de navigateur et d’ordinateur mentionnés par Anthropic nécessitent des accès et des autorisations configurés ; leurs actions doivent être vérifiées.</li>
-                        </ol>
-                        <a class="veille-news-link" href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener noreferrer">Découvrir Claude Opus 5.5</a>
-                        <br>
-                        <a class="veille-news-link" href="https://www.anthropic.com/claude-haiku-5-5" target="_blank" rel="noopener noreferrer">Découvrir Claude Haiku 5.5</a>
-                    </div>
-                </details>
+                <p class="veille-encadre"><strong>Ce qui est documenté :</strong> l’annonce officielle décrit la compréhension conjointe du son et du mouvement dans des vidéos, par exemple pour analyser une action sportive. Elle ne confirme pas que le modèle peut lire chaque parole muette, établir qu’une personne ment ou retrouver un code secret. Une image virale n’est pas une preuve de performance.</p>
+            </article>
 
-                <details class="veille-theme">
-                    <summary>4. Que prouvent les captures virales fournies ?</summary>
-                    <div class="veille-theme-content">
-                        <p>Les cinq captures partagées attribuent à GPT-6.3 Astra la prédiction du résultat d’un dé, la reconstruction de documents déchiquetés, la détection du mensonge par les expressions du visage, la devinette d’un code PIN sans voir l’écran et la lecture sur les lèvres sans audio.</p>
-                        <p class="veille-verification"><strong>Vérification :</strong> je n’ai pas trouvé ces cinq capacités décrites comme telles dans l’annonce officielle d’OpenAI consultée. La perception audio-vidéo annoncée ne suffit pas à prouver qu’un modèle peut déterminer si quelqu’un ment, deviner un code secret ou reconstituer fidèlement n’importe quel document détruit. Ces images doivent être considérées comme des affirmations non vérifiées, et non comme des démonstrations officielles.</p>
-                        <p>En particulier, une expression du visage ne permet pas à elle seule d’établir qu’une personne ment. Il faut éviter de présenter une analyse automatisée comme une preuve sur une personne ou comme un moyen fiable d’obtenir une information confidentielle.</p>
-                        <a class="veille-news-link" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Comparer ces affirmations avec les capacités réellement décrites par OpenAI</a>
-                    </div>
-                </details>
+            <article class="veille-etape">
+                <p class="veille-etape-numero">Étape 2 · Reconstruire</p>
+                <h3>Relier des indices ne signifie pas tout reconstituer</h3>
+                <div class="veille-captures">
+                    <figure class="veille-capture">
+                        <img src="veille-astra-documents.png" alt="Capture reçue affirmant que GPT-6.3 Astra reconstitue quatre documents déchiquetés">
+                        <figcaption><strong>Les documents déchiquetés</strong><br>La capture avance une reconstruction de quatre documents en vingt minutes, sans présenter de source vérifiable.<br><span class="veille-badge">Affirmation non vérifiée</span></figcaption>
+                    </figure>
+                </div>
+                <p>Une IA multimodale peut repérer des formes et des relations entre des éléments visuels. OpenAI décrit, par exemple, une expérience où Astra estime la trajectoire d’une balle à partir d’une vidéo générée combinant son et mouvement. Ce résultat précis ne valide pas automatiquement la reconstruction de documents détruits : il faut connaître les images d’origine, les conditions de l’expérience et le taux d’erreur.</p>
+                <p class="veille-encadre"><strong>À retenir :</strong> les démonstrations montrent ce qui a été testé dans un contexte particulier. Elles ne prouvent pas que le modèle réussit la même tâche sur des données réelles, incomplètes ou de mauvaise qualité.</p>
+            </article>
 
-                <details class="veille-theme">
-                    <summary>5. En quoi l’IA modifie-t-elle les marchés ?</summary>
-                    <div class="veille-theme-content">
-                        <ol>
-                            <li><strong>Gain de productivité :</strong> l’IA automatise une partie des tâches répétitives et aide les salariés à produire plus rapidement. Les entreprises peuvent réduire certains coûts, mais doivent aussi investir dans les outils, la formation et la sécurité.</li>
-                            <li><strong>Gagnants et perdants :</strong> les entreprises des puces, du cloud et des modèles peuvent gagner en valeur, tandis que les secteurs concurrencés par l’IA peuvent perdre des clients ou voir leurs marges diminuer.</li>
-                            <li><strong>Transformation des métiers :</strong> certains postes sont automatisés, d’autres évoluent. Les compétences liées à l’utilisation, au contrôle et à la vérification des résultats deviennent importantes.</li>
-                            <li><strong>Investissements élevés :</strong> les modèles exigent des centres de données, des processeurs, de l’électricité et des financements importants. Le marché valorise fortement les acteurs les mieux placés.</li>
-                            <li><strong>Nuance économique :</strong> une hausse de la valeur en bourse ne prouve pas immédiatement une hausse équivalente des revenus ou des bénéfices. Il faut comparer les annonces aux résultats réels.</li>
-                        </ol>
-                        <a class="veille-news-link" href="https://www.oecd.org/en/topics/sub-issues/artificial-intelligence-and-the-future-of-work.html" target="_blank" rel="noopener noreferrer">Voir l’analyse de l’OCDE sur l’IA et le travail</a>
-                    </div>
-                </details>
+            <article class="veille-etape">
+                <p class="veille-etape-numero">Étape 3 · Agir et produire</p>
+                <h3>Du modèle qui conseille à l’agent qui réalise une tâche</h3>
+                <p>Les modèles récents progressent aussi dans le code, la recherche et les tâches professionnelles. Les annonces des entreprises décrivent des fonctions différentes ; les résultats exceptionnels cités ci-dessous proviennent de leurs propres évaluations et ne sont pas des garanties.</p>
 
-                <details class="veille-theme">
-                    <summary>6. Quelles peurs l’IA fait-elle apparaître ?</summary>
-                    <div class="veille-theme-content">
-                        <ol>
-                            <li><strong>Perte d’emploi :</strong> les personnes craignent que certains métiers soient remplacés. Dans les faits, les emplois évoluent souvent plus progressivement qu’ils ne disparaissent tous immédiatement.</li>
-                            <li><strong>Baisse des revenus dans certains secteurs :</strong> les investisseurs peuvent anticiper une baisse de demande pour les logiciels, services ou contenus remplacés par l’IA.</li>
-                            <li><strong>Fiabilité des réponses :</strong> une IA peut inventer des informations appelées hallucinations. Les entreprises doivent vérifier les résultats avant toute décision importante.</li>
-                            <li><strong>Données personnelles et secret professionnel :</strong> envoyer des documents confidentiels à un outil peut exposer des données si les règles d’utilisation ne sont pas maîtrisées.</li>
-                            <li><strong>Concentration du marché :</strong> quelques grands acteurs contrôlent les puces, les modèles et les infrastructures. Cela crée des risques de dépendance et de hausse des prix.</li>
-                        </ol>
-                        <a class="veille-news-link" href="https://www.nist.gov/ai" target="_blank" rel="noopener noreferrer">Consulter les recommandations du NIST sur la confiance dans l’IA</a>
-                    </div>
-                </details>
+                <div class="veille-modeles">
+                    <article class="veille-modele">
+                        <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">
+                            <img class="veille-modele-image" src="https://assets.claude.com/3897bb01a63f2f5c37325d6fe22af6746f1964f4.jpg?w=960&amp;q=70&amp;fm=webp&amp;fit=max" alt="Visuel officiel de l’annonce Claude Fable 5.2">
+                        </a>
+                        <div class="veille-modele-contenu">
+                            <h4>Claude Fable 5.2</h4>
+                            <p><strong>Coder :</strong> aider à corriger des bugs, réaliser des migrations et construire des logiciels complexes. Anthropic rapporte aussi un prototype de système d’exploitation réalisé par une équipe d’agents.</p>
+                            <p><strong>Explorer :</strong> coordonner des agents de recherche, formaliser des preuves mathématiques, étudier des problèmes de physique ou analyser des structures de protéines.</p>
+                            <p><strong>Concevoir :</strong> contribuer à des circuits imprimés, des boîtiers 3D et des logiciels embarqués ; dans des environnements adaptés, participer au contrôle de robots.</p>
+                            <p class="veille-encadre"><strong>Nom à vérifier :</strong> je n’ai pas trouvé d’annonce officielle Anthropic pour « Claude Fable 5.6 » au 17 décembre 2026. Fable 5.2 est documenté ; Opus 5.5 et Haiku 5.5 sont d’autres modèles Claude.</p>
+                            <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Annonce officielle Fable 5.2</a>
+                        </div>
+                    </article>
 
-                <details class="veille-theme">
-                    <summary>7. Pourquoi les cours peuvent-ils monter ou chuter brutalement ?</summary>
-                    <div class="veille-theme-content">
-                        <ol>
-                            <li><strong>Révision des anticipations :</strong> une action varie selon les bénéfices futurs que les investisseurs pensent obtenir. Une nouvelle information peut modifier fortement cette estimation.</li>
-                            <li><strong>Effet de nouveauté :</strong> l’annonce d’un nouveau modèle peut provoquer une vague d’achat. Les investisseurs veulent anticiper celui qui dominera le marché.</li>
-                            <li><strong>Peur de substitution :</strong> si une entreprise semble menacée par un outil plus efficace, les investisseurs peuvent vendre massivement ses actions, même avant que ses revenus baissent réellement.</li>
-                            <li><strong>Trading automatisé :</strong> les algorithmes peuvent amplifier un mouvement initial en ajoutant rapidement des ordres de vente ou d’achat.</li>
-                            <li><strong>Réaction excessive possible :</strong> l’émotion peut faire dépasser la réponse rationnelle. Les cours peuvent ensuite remonter lorsque le marché mesure mieux les effets réels.</li>
-                        </ol>
-                        <a class="veille-news-link" href="https://www.sec.gov/education" target="_blank" rel="noopener noreferrer">Comprendre les risques du marché boursier avec la SEC</a>
-                    </div>
-                </details>
+                    <article class="veille-modele">
+                        <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">
+                            <img class="veille-modele-image" src="https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/543c4999-b995-4433-b898-1bb3a7b877c7.8d3a3e29.jpg" alt="Visuel officiel de l’annonce GPT-6.3 Astra">
+                        </a>
+                        <div class="veille-modele-contenu">
+                            <h4>GPT-6.3 Astra</h4>
+                            <p><strong>Analyser :</strong> relier son, parole et mouvement dans des vidéos, y compris dans de longs enregistrements.</p>
+                            <p><strong>Construire :</strong> aider à programmer, créer des interfaces, modifier des vidéos et explorer des conceptions mécaniques ou électroniques avec des simulations.</p>
+                            <p><strong>Continuer :</strong> son mode persistant dans Codex et l’API Responses peut consacrer plusieurs heures à une tâche, tester des pistes et améliorer le résultat. Les actions d’un agent doivent rester encadrées et vérifiées.</p>
+                            <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Annonce officielle GPT-6.3 Astra</a>
+                        </div>
+                    </article>
+                </div>
 
-                <details class="veille-theme">
-                    <summary>8. Bataille ChatGPT contre Claude : que montre Google ?</summary>
-                    <div class="veille-theme-content">
-                        <ol>
-                            <li><strong>Deux stratégies :</strong> OpenAI développe ChatGPT comme assistant généraliste, tandis qu’Anthropic présente Claude comme modèle conçu pour être utile, fiable et sûr. <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI</a> - <a href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer">Claude</a></li>
-                            <li><strong>Usages différents :</strong> le gain peut venir de l’écriture, du code, du travail sur les documents ou des agents. Chaque entreprise cherche à devenir l’outil utilisé au quotidien.</li>
-                            <li><strong>Popularité recherchée :</strong> Google Trends permet de comparer le nombre de recherches pour ChatGPT, Claude et les autres outils. Cette donnée mesure l’attention du public, pas directement les ventes ni les parts de marché.</li>
-                            <li><strong>Signaux à suivre :</strong> nouvelles fonctionnalités, baisse des prix, abonnements professionnels, intégrations aux entreprises, fiabilité, sécurité et revenus publiés par les acteurs.</li>
-                            <li><strong>Concurrence utile :</strong> cette bataille pousse les modèles à progresser et peut réduire les prix, mais les annonces agressives peuvent aussi renforcer artificiellement l’attente des utilisateurs et des investisseurs.</li>
-                        </ol>
-                        <a class="veille-news-link" href="https://trends.google.com/trends/explore?q=ChatGPT,Claude&amp;hl=fr" target="_blank" rel="noopener noreferrer">Comparer les recherches Google pour ChatGPT et Claude</a>
-                    </div>
-                </details>
-            </div>
-        </details>
+                <p>Dans la gamme Claude, Opus 5.5 vise notamment les tâches de programmation et de connaissance longues ; Haiku 5.5 privilégie la rapidité et les tâches répétitives comme les résumés, la classification ou l’assistance par navigateur. Les outils connectés ne fonctionnent qu’avec les accès configurés.</p>
+                <p class="veille-encadre"><strong>Limites :</strong> une IA peut se tromper, inventer une réponse ou dépasser une consigne. Les modèles Claude Fable ont des protections renforcées pour les demandes sensibles ; les usages spécialisés peuvent être réservés à des organisations vérifiées.</p>
+                <p><a class="veille-news-link" href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener noreferrer">Claude Opus 5.5</a> · <a class="veille-news-link" href="https://www.anthropic.com/claude-haiku-5-5" target="_blank" rel="noopener noreferrer">Claude Haiku 5.5</a> · <a class="veille-news-link" href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">Fiche de sécurité GPT-6.3 Astra</a></p>
+            </article>
+
+            <article class="veille-etape">
+                <p class="veille-etape-numero">Étape 4 · Mesurer les conséquences</p>
+                <h3>Des capacités nouvelles aux effets concrets</h3>
+                <p><strong>Pour le travail :</strong> automatiser une partie du code, des comptes rendus ou de l’analyse peut faire gagner du temps. Il faut aussi compter le temps de vérification, le coût des abonnements et la formation des équipes. Les métiers peuvent évoluer sans disparaître d’un seul coup.</p>
+                <p><strong>Pour les entreprises et les marchés :</strong> ces outils intensifient la concurrence entre fournisseurs et augmentent la demande en puces, centres de données et électricité. Une annonce spectaculaire peut faire varier les attentes des investisseurs, mais seule l’observation des revenus, des coûts et des usages permet de mesurer son effet économique réel.</p>
+                <p><strong>Pour les utilisateurs :</strong> l’analyse d’images ou de documents soulève des questions de vie privée, de consentement et de fiabilité. Un résultat produit par une IA ne doit pas servir, sans vérification, à accuser une personne ou à prendre une décision importante.</p>
+                <p class="veille-encadre"><strong>La méthode de cette veille :</strong> partir d’une fonction précise, retrouver l’annonce officielle, distinguer la démonstration de la promesse, puis regarder les limites et les conséquences mesurables. Les captures transmises sont conservées comme exemples de récits viraux, pas comme preuves que ces capacités sont confirmées.</p>
+                <div class="veille-sources">
+                    <strong>Sources de référence :</strong>
+                    <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Anthropic — Claude Fable 5.2</a>,
+                    <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI — GPT-6.3 Astra</a>,
+                    <a href="https://www.oecd.org/en/topics/sub-issues/artificial-intelligence-and-the-future-of-work.html" target="_blank" rel="noopener noreferrer">OCDE — IA et avenir du travail</a>.
+                </div>
+            </article>
+        </div>
     </section>
 
 </main>
