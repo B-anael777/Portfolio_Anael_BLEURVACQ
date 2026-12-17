@@ -562,6 +562,31 @@
         outline-offset: 3px;
     }
 
+    #veille .veille-accordion {
+        overflow: hidden;
+        border: 1px solid rgba(115, 56, 205, 0.24);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.82);
+    }
+
+    #veille .veille-accordion > summary {
+        padding: 16px 20px;
+        background: linear-gradient(to right, #c852ff, #0057ff);
+        color: white;
+        font-size: 1.05rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #veille .veille-accordion > summary:focus-visible {
+        outline: 3px solid #0057ff;
+        outline-offset: -3px;
+    }
+
+    #veille .veille-contenu {
+        padding: 16px;
+    }
+
     #veille .problematique-veille {
         margin: 16px 0;
         padding: 14px 16px;
@@ -1160,7 +1185,10 @@
         <p class="problematique-veille"><strong>Question de veille :</strong> que montrent réellement les nouvelles capacités de Claude et GPT-6.3 Astra, et où commence l’exagération dans les démonstrations qui circulent en ligne ?</p>
         <p>Dernière consultation de cette page : <time id="veille-date"></time></p>
 
-        <div class="veille-parcours">
+        <details class="veille-accordion">
+            <summary>Afficher / masquer le contenu de la veille</summary>
+            <div class="veille-contenu">
+                <div class="veille-parcours">
             <article class="veille-etape">
                 <p class="veille-etape-numero">Étape 1 · Percevoir</p>
                 <h3>Une IA peut-elle comprendre ce qu’elle voit et entend ?</h3>
@@ -1254,7 +1282,9 @@
                     <a href="https://www.oecd.org/en/topics/sub-issues/artificial-intelligence-and-the-future-of-work.html" target="_blank" rel="noopener noreferrer">OCDE — IA et avenir du travail</a>.
                 </div>
             </article>
-        </div>
+                </div>
+            </div>
+        </details>
     </section>
 
 </main>
